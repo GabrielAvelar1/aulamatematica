@@ -342,7 +342,7 @@
     const solo = state.results.filter((r) => r === "solo").length;
     const helped = state.results.filter((r) => r === "helped").length;
 
-    summarySubtitle.textContent = `Você concluiu 10 contas de ${OP_META[state.op].name}.`;
+    summarySubtitle.textContent = `Muito bem, Bruna! Você completou 10 contas de ${OP_META[state.op].name}.`;
     statSolo.textContent = String(solo);
     statHelped.textContent = String(helped);
 
