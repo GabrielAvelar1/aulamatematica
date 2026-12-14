@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prática de Matemática — Entendendo os Números</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <header class="topbar">
+      <button id="btn-home" class="brand-btn" type="button" aria-label="Voltar ao início">
+        <span class="brand-icon" aria-hidden="true">÷</span>
+        <span class="brand-name">Entendendo os Números</span>
+      </button>
+      <div id="topbar-meta" class="topbar-meta hidden">
+        <span id="phase-badge" class="phase-badge">Adição</span>
+        <button id="btn-back" class="ghost-btn" type="button">Trocar fase</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- SCREEN 1: HOME / PHASE SELECTION -->
+      <section id="screen-home" class="screen active">
+        <div class="hero">
+          <h1>Escolha uma fase para praticar</h1>
+          <p class="subtitle">
+            Cada fase tem <strong>10 contas</strong>. Resolva com calma no seu caderno — se travar em alguma,
+            o site mostra jeitos diferentes e fáceis de pensar.
+          </p>
+        </div>
+
+        <div class="level-toggle-wrap" role="group" aria-label="Nível de dificuldade">
+          <span class="level-label">Nível:</span>
+          <div class="segmented-control">
+            <button type="button" class="seg-btn active" data-level="1">Nível 1 · Começando</button>
+            <button type="button" class="seg-btn" data-level="2">Nível 2 · Avançando</button>
+          </div>
+        </div>
+
+        <div class="phases-grid">
+          <button type="button" class="phase-card" data-op="add">
+            <div class="phase-symbol add-bg">+</div>
+            <div class="phase-info">
+              <h2>Adição</h2>
+              <p>Somar arredondando e quebrando em partes.</p>
+              <span class="phase-stats" data-stat="add">10 contas por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="phase-card" data-op="sub">
+            <div class="phase-symbol sub-bg">−</div>
+            <div class="phase-info">
+              <h2>Subtração</h2>
+              <p>Subtrair aos poucos ou pensando em quanto falta.</p>
+              <span class="phase-stats" data-stat="sub">10 contas por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="phase-card" data-op="mul">
+            <div class="phase-symbol mul-bg">×</div>
+            <div class="phase-info">
+              <h2>Multiplicação</h2>
+              <p>Separar em dezenas e unidades ou usar dobros.</p>
+              <span class="phase-stats" data-stat="mul">10 contas por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="phase-card" data-op="div">
+            <div class="phase-symbol div-bg">÷</div>
+            <div class="phase-info">
+              <h2>Divisão</h2>
+              <p>Dividir em etapas menores e parte por parte.</p>
+              <span class="phase-stats" data-stat="div">10 contas por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="notebook-tip-home">
+          <span class="tip-icon" aria-hidden="true">📓</span>
+          <p>
+            <strong>Dica:</strong> Deixe seu caderno e um lápis por perto. O objetivo não é correr,
+            é entender como os números funcionam do jeito que for mais fácil para você.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PRACTICE -->
+      <section id="screen-practice" class="screen">
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="progress-text" class="progress-text">Conta 1 de 10</span>
+            <span id="level-pill" class="level-pill">Nível 1</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar" style="width: 10%"></div>
+          </div>
+          <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        </div>
+
+        <!-- Notebook reminder -->
+        <div class="notebook-banner">
+          <span class="banner-icon" aria-hidden="true">✏️</span>
+          <span><strong>Faça no seu caderno primeiro!</strong> Tente montar do seu jeito e depois digite o resultado abaixo.</span>
+        </div>
+
+        <!-- Problem card -->
+        <div class="problem-card">
+          <div id="problem-expression" class="problem-expression" aria-live="polite">32 + 8</div>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <label for="answer-input" class="sr-only">Digite sua resposta</label>
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="Sua resposta"
+              aria-label="Sua resposta"
+            />
+            <button id="btn-check" class="primary-btn" type="submit">Conferir</button>
+          </form>
+
+          <!-- Feedback message -->
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite"></div>
+
+          <!-- Action buttons row -->
+          <div class="problem-actions">
+            <button id="btn-stuck" class="stuck-btn" type="button">
+              Não consegui — me ensina
+            </button>
+            <button id="btn-show-alt" class="secondary-btn hidden" type="button">
+              Ver jeitos de pensar nessa conta
+            </button>
+            <button id="btn-next" class="next-btn hidden" type="button">
+              Próxima conta →
+            </button>
+          </div>
+        </div>
+
+        <!-- Help / Strategies Panel -->
+        <div id="help-panel" class="help-panel hidden" aria-live="polite">
+          <div class="help-header">
+            <div>
+              <h3>Jeitos diferentes de resolver</h3>
+              <p>Escolha a forma que parecer mais fácil para você e anote no caderno:</p>
+            </div>
+          </div>
+
+          <div id="strategy-tabs" class="strategy-tabs" role="tablist"></div>
+          <div id="strategy-content" class="strategy-content"></div>
+
+          <div class="help-footer">
+            <button id="btn-reveal-answer" class="ghost-btn" type="button">
+              Mostrar resposta final
+            </button>
+            <span id="revealed-answer" class="revealed-answer hidden"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: SUMMARY -->
+      <section id="screen-summary" class="screen">
+        <div class="summary-card">
+          <div class="summary-icon" aria-hidden="true">✓</div>
+          <h2>Rodada concluída!</h2>
+          <p id="summary-subtitle" class="summary-subtitle">
+            Você completou 10 contas de Adição.
+          </p>
+
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span id="stat-solo" class="stat-number">0</span>
+              <span class="stat-label">Resolveu sozinha</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-helped" class="stat-number">0</span>
+              <span class="stat-label">Aprendeu com ajuda</span>
+            </div>
+          </div>
+
+          <p id="summary-message" class="summary-message"></p>
+
+          <div class="summary-actions">
+            <button id="btn-play-again" class="primary-btn" type="button">
+              Fazer mais 10 contas
+            </button>
+            <button id="btn-summary-home" class="secondary-btn" type="button">
+              Escolher outra fase
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="strategies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
