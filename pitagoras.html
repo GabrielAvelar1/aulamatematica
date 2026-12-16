@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teorema de Pitágoras — Entendendo os Números</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <header class="topbar">
+      <a href="index.html" class="brand-btn brand-link" aria-label="Voltar para contas básicas">
+        <span class="brand-icon" aria-hidden="true">△</span>
+        <span class="brand-name">Teorema de Pitágoras</span>
+      </a>
+      <div class="topbar-meta">
+        <a href="index.html" class="ghost-btn ghost-link">← Contas básicas</a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- SCREEN 1: INTRO / LEVEL SELECTION -->
+      <section id="screen-intro" class="screen active">
+        <div class="hero">
+          <p class="welcome-greeting">Aula de hoje, Bruna!</p>
+          <h1>Teorema de Pitágoras</h1>
+          <p class="subtitle">
+            Pratique descobrir o lado que falta (<strong>x</strong>) em triângulos retângulos.
+            Todas as <strong>10 questões</strong> dão <strong>raiz quadrada exata</strong> no final.
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-title">Lembrete rápido</div>
+          <div class="formula-math">a² = b² + c²</div>
+          <p class="formula-desc">
+            A <strong>hipotenusa (a)</strong> é sempre o maior lado — ela fica <strong>na frente do ângulo de 90°</strong>.
+            Os outros dois lados que encostam no 90° são os <strong>catetos (b e c)</strong>.
+          </p>
+        </div>
+
+        <div class="phases-grid">
+          <button type="button" class="phase-card" data-pit-level="1">
+            <div class="phase-symbol div-bg">c</div>
+            <div class="phase-info">
+              <h2>Nível 1 · Descobrir a hipotenusa</h2>
+              <p>Os dois catetos são dados. Some os quadrados e tire a raiz no final.</p>
+              <span class="phase-stats" data-pit-stat="1">10 questões por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="phase-card" data-pit-level="2">
+            <div class="phase-symbol mul-bg">x</div>
+            <div class="phase-info">
+              <h2>Nível 2 · Hipotenusa e catetos</h2>
+              <p>Mistura questões para achar a hipotenusa e questões para achar um cateto.</p>
+              <span class="phase-stats" data-pit-stat="2">10 questões por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="notebook-tip-home">
+          <span class="tip-icon" aria-hidden="true">📓</span>
+          <p>
+            <strong>Dica:</strong> Desenhe o triângulo no caderno, monte a conta passo a passo e faça a raiz quadrada com calma.
+            Se travar, clique em <strong>"Não consegui — me ensina"</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PRACTICE -->
+      <section id="screen-practice" class="screen">
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="progress-text" class="progress-text">Questão 1 de 10</span>
+            <div class="progress-right">
+              <span id="level-pill" class="level-pill">Nível 1</span>
+              <button id="btn-change-level" class="ghost-btn" type="button">Trocar nível</button>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar" style="width: 10%"></div>
+          </div>
+          <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        </div>
+
+        <!-- Notebook reminder -->
+        <div class="notebook-banner">
+          <span class="banner-icon" aria-hidden="true">✏️</span>
+          <span><strong>Faça no seu caderno primeiro!</strong> Monte o Teorema de Pitágoras, resolva até a raiz quadrada e digite o valor de <strong>x</strong>.</span>
+        </div>
+
+        <!-- Problem card -->
+        <div class="problem-card pit-problem-card">
+          <p id="pit-prompt" class="pit-prompt">Descubra o valor de <strong>x</strong> (hipotenusa):</p>
+
+          <div id="triangle-wrap" class="triangle-wrap" aria-label="Desenho do triângulo retângulo"></div>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <label for="answer-input" class="sr-only">Digite o valor de x</label>
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="Valor de x"
+              aria-label="Valor de x"
+            />
+            <button id="btn-check" class="primary-btn" type="submit">Conferir</button>
+          </form>
+
+          <!-- Feedback message -->
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite"></div>
+
+          <!-- Action buttons row -->
+          <div class="problem-actions">
+            <button id="btn-stuck" class="stuck-btn" type="button">
+              Não consegui — me ensina
+            </button>
+            <button id="btn-show-alt" class="secondary-btn hidden" type="button">
+              Ver resolução passo a passo
+            </button>
+            <button id="btn-next" class="next-btn hidden" type="button">
+              Próxima questão →
+            </button>
+          </div>
+        </div>
+
+        <!-- Help / Strategies Panel -->
+        <div id="help-panel" class="help-panel hidden" aria-live="polite">
+          <div class="help-header">
+            <div>
+              <h3>Como resolver essa questão</h3>
+              <p>Acompanhe o passo a passo no seu caderno e escolha a dica que ajudar mais:</p>
+            </div>
+          </div>
+
+          <div id="strategy-tabs" class="strategy-tabs" role="tablist"></div>
+          <div id="strategy-content" class="strategy-content"></div>
+
+          <div class="help-footer">
+            <button id="btn-reveal-answer" class="ghost-btn" type="button">
+              Mostrar resposta final
+            </button>
+            <span id="revealed-answer" class="revealed-answer hidden"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: SUMMARY -->
+      <section id="screen-summary" class="screen">
+        <div class="summary-card">
+          <div class="summary-icon" aria-hidden="true">✓</div>
+          <h2>Rodada concluída!</h2>
+          <p id="summary-subtitle" class="summary-subtitle">
+            Muito bem, Bruna! Você completou 10 questões de Teorema de Pitágoras.
+          </p>
+
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span id="stat-solo" class="stat-number">0</span>
+              <span class="stat-label">Resolveu sozinha</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-helped" class="stat-number">0</span>
+              <span class="stat-label">Aprendeu com ajuda</span>
+            </div>
+          </div>
+
+          <p id="summary-message" class="summary-message"></p>
+
+          <div class="summary-actions">
+            <button id="btn-play-again" class="primary-btn" type="button">
+              Fazer mais 10 questões
+            </button>
+            <button id="btn-summary-intro" class="secondary-btn" type="button">
+              Trocar nível
+            </button>
+            <a href="index.html" class="secondary-btn ghost-link">
+              Ir para contas básicas
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="pitagoras.js"></script>
+</body>
+</html>

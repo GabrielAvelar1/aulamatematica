@@ -799,3 +799,150 @@ body {
     padding: 18px 16px 14px;
   }
 }
+
+/* Links styled as buttons */
+.brand-link,
+.ghost-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Featured lesson card on index.html */
+.featured-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f6ff 100%);
+  border: 1.5px solid #c7d2fe;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.featured-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(59, 91, 219, 0.12);
+}
+
+.featured-lesson-card:hover .phase-arrow {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+
+.featured-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.pit-bg {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Pitágoras page specifics */
+.formula-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.formula-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.formula-math {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.progress-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pit-problem-card {
+  padding-top: 24px;
+}
+
+.pit-prompt {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.triangle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px auto 18px;
+  max-width: 340px;
+}
+
+.triangle-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tri-fill {
+  fill: #eef2ff;
+  stroke: #3b5bdb;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.tri-right-angle {
+  fill: none;
+  stroke: #3b5bdb;
+  stroke-width: 2;
+}
+
+.tri-right-dot {
+  fill: #3b5bdb;
+}
+
+.tri-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.tri-unknown {
+  font-size: 23px;
+  font-weight: 800;
+  fill: var(--primary);
+}
