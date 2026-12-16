@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teorema de Tales — Entendendo os Números</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <header class="topbar">
+      <a href="index.html" class="brand-btn brand-link" aria-label="Voltar para o início">
+        <span class="brand-icon" aria-hidden="true">∥</span>
+        <span class="brand-name">Teorema de Tales</span>
+      </a>
+      <div class="topbar-meta">
+        <a href="index.html" class="ghost-btn ghost-link">← Início</a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- SCREEN 1: INTRO / LEVEL SELECTION -->
+      <section id="screen-intro" class="screen active">
+        <div class="hero">
+          <p class="welcome-greeting">Vamos praticar, Bruna!</p>
+          <h1>Teorema de Tales</h1>
+          <p class="subtitle">
+            Pratique descobrir o segmento que falta (<strong>x</strong>) em retas paralelas cortadas por transversais.
+            Todas as <strong>10 questões</strong> têm <strong>resultado exato</strong>.
+          </p>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-title">Lembrete rápido</div>
+          <div class="formula-math">a / b = c / d</div>
+          <p class="formula-desc">
+            Quando retas paralelas (<strong>r ∥ s ∥ t</strong>) são cortadas por duas transversais,
+            os pedaços de um lado são <strong>proporcionais</strong> aos pedaços do outro lado.
+            Basta montar a fração mantendo a mesma ordem e multiplicar cruzado!
+          </p>
+        </div>
+
+        <div class="phases-grid">
+          <button type="button" class="phase-card" data-tales-level="1">
+            <div class="phase-symbol add-bg">∥</div>
+            <div class="phase-info">
+              <h2>Nível 1 · Proporções diretas</h2>
+              <p>Números simples (dobro, triplo, quádruplo) para pegar o jeito da proporção.</p>
+              <span class="phase-stats" data-tales-stat="1">10 questões por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="phase-card" data-tales-level="2">
+            <div class="phase-symbol mul-bg">x</div>
+            <div class="phase-info">
+              <h2>Nível 2 · Proporções variadas</h2>
+              <p>O x pode aparecer em qualquer posição, com frações que pedem simplificação ou regra de três.</p>
+              <span class="phase-stats" data-tales-stat="2">10 questões por rodada</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="notebook-tip-home">
+          <span class="tip-icon" aria-hidden="true">📓</span>
+          <p>
+            <strong>Dica:</strong> Monte as duas frações no caderno antes de fazer a conta.
+            Se travar, clique em <strong>"Não consegui — me ensina"</strong> para ver dois jeitos fáceis de resolver.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PRACTICE -->
+      <section id="screen-practice" class="screen">
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="progress-text" class="progress-text">Questão 1 de 10</span>
+            <div class="progress-right">
+              <span id="level-pill" class="level-pill">Nível 1</span>
+              <button id="btn-change-level" class="ghost-btn" type="button">Trocar nível</button>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar" style="width: 10%"></div>
+          </div>
+          <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        </div>
+
+        <!-- Notebook reminder -->
+        <div class="notebook-banner">
+          <span class="banner-icon" aria-hidden="true">✏️</span>
+          <span><strong>Faça no seu caderno primeiro!</strong> Monte a proporção com as frações, calcule e digite o valor de <strong>x</strong>.</span>
+        </div>
+
+        <!-- Problem card -->
+        <div class="problem-card pit-problem-card">
+          <p class="pit-prompt">Sendo <strong>r ∥ s ∥ t</strong>, descubra o valor de <strong>x</strong>:</p>
+
+          <div id="diagram-wrap" class="diagram-wrap" aria-label="Desenho do Teorema de Tales"></div>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <label for="answer-input" class="sr-only">Digite o valor de x</label>
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="Valor de x"
+              aria-label="Valor de x"
+            />
+            <button id="btn-check" class="primary-btn" type="submit">Conferir</button>
+          </form>
+
+          <!-- Feedback message -->
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite"></div>
+
+          <!-- Action buttons row -->
+          <div class="problem-actions">
+            <button id="btn-stuck" class="stuck-btn" type="button">
+              Não consegui — me ensina
+            </button>
+            <button id="btn-show-alt" class="secondary-btn hidden" type="button">
+              Ver resolução passo a passo
+            </button>
+            <button id="btn-next" class="next-btn hidden" type="button">
+              Próxima questão →
+            </button>
+          </div>
+        </div>
+
+        <!-- Help / Strategies Panel -->
+        <div id="help-panel" class="help-panel hidden" aria-live="polite">
+          <div class="help-header">
+            <div>
+              <h3>Como resolver essa questão</h3>
+              <p>Escolha o jeito que achar mais fácil e acompanhe no seu caderno:</p>
+            </div>
+          </div>
+
+          <div id="strategy-tabs" class="strategy-tabs" role="tablist"></div>
+          <div id="strategy-content" class="strategy-content"></div>
+
+          <div class="help-footer">
+            <button id="btn-reveal-answer" class="ghost-btn" type="button">
+              Mostrar resposta final
+            </button>
+            <span id="revealed-answer" class="revealed-answer hidden"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: SUMMARY -->
+      <section id="screen-summary" class="screen">
+        <div class="summary-card">
+          <div class="summary-icon" aria-hidden="true">✓</div>
+          <h2>Rodada concluída!</h2>
+          <p id="summary-subtitle" class="summary-subtitle">
+            Muito bem, Bruna! Você completou 10 questões de Teorema de Tales.
+          </p>
+
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span id="stat-solo" class="stat-number">0</span>
+              <span class="stat-label">Resolveu sozinha</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-helped" class="stat-number">0</span>
+              <span class="stat-label">Aprendeu com ajuda</span>
+            </div>
+          </div>
+
+          <p id="summary-message" class="summary-message"></p>
+
+          <div class="summary-actions">
+            <button id="btn-play-again" class="primary-btn" type="button">
+              Fazer mais 10 questões
+            </button>
+            <button id="btn-summary-intro" class="secondary-btn" type="button">
+              Trocar nível
+            </button>
+            <a href="index.html" class="secondary-btn ghost-link">
+              Voltar ao início
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="tales.js"></script>
+</body>
+</html>
